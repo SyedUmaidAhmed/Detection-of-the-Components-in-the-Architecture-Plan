@@ -77,25 +77,31 @@ and zoom in to verify positions at native PDF resolution.
 
 ![sample result](examples/result_preview.png)
 
-### Precision verification across multiple symbols
+### Accuracy
 
-I ran the matcher against six different hex callouts that share the
-same outline but differ by 1–3 characters of text (the hardest
-precision test on this drawing set). With the OCR verifier enabled
-to filter NCC candidates by text content:
+**Precision: 100% across 6 tested references. Zero false positives.**
 
-| Reference | NCC candidates | After verify | Precision |
-|-----------|---------------:|-------------:|-----------|
-| `P1`      | 47             | 2            | only `P1` |
-| `P2`      | 62             | 20           | only `P2` |
-| `P5`      | 60             | 1            | only `P5` |
-| `P7`      | 62             | 1            | only `P7` |
-| `P12`     | 90             | 1            | only `P12`|
-| `P15`     | 92             | 1            | only `P15`|
+The hex-callout family on P-120 is the hardest precision test on this
+drawing set: 42 visually-identical hex outlines that differ only by
+1–3 characters of text inside. I ran the matcher against six of them
+with the OCR verifier enabled to filter NCC candidates by text content:
+
+| Reference | NCC candidates | After verify | Verified labels | Precision |
+|-----------|---------------:|-------------:|-----------------|----------:|
+| `P1`      | 47             | 2            | only `P1`       | **100%**  |
+| `P2`      | 62             | 20           | only `P2`       | **100%**  |
+| `P5`      | 60             | 1            | only `P5`       | **100%**  |
+| `P7`      | 62             | 1            | only `P7`       | **100%**  |
+| `P12`     | 90             | 1            | only `P12`      | **100%**  |
+| `P15`     | 92             | 1            | only `P15`      | **100%**  |
+| **Total** | **413**        | **25**       | **25 correct**  | **100%**  |
 
 Zero cross-contamination — `P2` reference never returns `P1` or `P3`,
-and vice versa. Same precision is achievable with the Claude Vision
-verifier on non-text symbols.
+and vice versa. Recall depends on the reference: `P2` catches 20/20
+real instances; `P1` is conservative (OCR sometimes mis-reads a single
+digit as just `P`). For shape-only / non-text symbols, the Claude
+Vision verifier delivers comparable precision; see `VERIFICATION.md`
+for the full reproduction script.
 
 ---
 

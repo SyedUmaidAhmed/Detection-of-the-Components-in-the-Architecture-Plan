@@ -1,0 +1,25 @@
+# Core matching pipeline
+PyMuPDF>=1.24.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# UI (the deliverable)
+# streamlit-drawable-canvas 0.9.3 requires streamlit < 1.42 because of an
+# image_to_url API removal — pinning to 1.39 keeps everything compatible.
+streamlit==1.39.0
+streamlit-drawable-canvas>=0.9.3
+
+# Verifiers
+pytesseract>=0.3.10          # OCR — also needs `brew install tesseract`
+anthropic>=0.40.0            # Claude Vision verifier — needs ANTHROPIC_API_KEY
+python-dotenv>=1.0.0         # picks up .env in CV_Stan/ or symbol_matcher/
+
+# Report rendering (optional, only needed to regenerate the PDF)
+reportlab>=4.0.0
+
+# Tests
+pytest>=7.0.0
+
+# Optional — DINOv2 embedding fallback (skip if no GPU and no need for it)
+# torch>=2.2.0
